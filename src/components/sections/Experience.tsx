@@ -2,6 +2,7 @@ import { experience } from "../../data/experience";
 import Card from "../ui/Card";
 import SectionHeader from "../ui/SectionHeader";
 import Tag from "../ui/Tag";
+import { motion } from "framer-motion";
 
 export default function Experience() {
   return (
@@ -9,7 +10,14 @@ export default function Experience() {
       <SectionHeader id="experience-title" index="02" label="experience" title="Where I've worked" />
       <ol className="timeline space-y-6 pl-8 sm:pl-10">
         {experience.map((e, i) => (
-          <li key={e.company + e.period} className="relative">
+          <motion.li
+            key={e.company + e.period}
+            className="relative"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
+          >
             <span
               className="absolute -left-8 top-7 h-[11px] w-[11px] rounded-full border-2 border-accent bg-bg sm:-left-10"
               aria-hidden="true"
@@ -39,7 +47,7 @@ export default function Experience() {
                 </div>
               )}
             </Card>
-          </li>
+          </motion.li>
         ))}
       </ol>
     </section>

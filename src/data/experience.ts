@@ -18,9 +18,11 @@ export const experience: Experience[] = [
     period: "Jun–Jul 2025 · Dec 2025–Jan 2026",
     location: "Second term offered on merit",
     bullets: [
-      "Built Police Akka: Firebase real-time streams for live incident state, GPS tracking for officer location, and a Groq-hosted LLM that gives citizens legal guidance.",
-      "Presented the system architecture to Rockwell Automation mentors and incorporated their review into the data-flow design.",
+      "Built Police Akka as two Flutter apps: a citizen Android app (phone-OTP login, one-tap SOS with location, incident reports with photo, video and audio evidence) and a Flutter Web police dashboard (live SOS alerts, severity-sorted incidents, evidence archive, query replies).",
+      "Backed both apps with Supabase: Postgres tables, Realtime streams that push new SOS alerts and incidents to the dashboard, and Storage for evidence files. Firebase handles the phone-OTP login.",
+      "Added a Groq-hosted Llama 3.3 assistant for police-service and app guidance, with chat logs visible to officers on the dashboard.",
+      "Presented the system architecture to industry mentors during the second term.",
     ],
-    stack: ["Flutter", "Dart", "Firebase", "GPS", "Groq"],
+    stack: ["Flutter", "Dart", "Supabase", "Firebase Auth", "Groq"],
   },
 ];

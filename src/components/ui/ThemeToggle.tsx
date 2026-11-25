@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { MoonIcon, SunIcon } from "./Icons";
 
-type Theme = "light" | "dark";
+type Theme = "dark" | "light" | "hacker" | "neon";
 
-const current = (): Theme => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+const themes: Theme[] = ["dark", "light", "hacker", "neon"];
 
-/** Flips data-theme on <html>. The initial value is set by the inline script in index.html. */
+const current = (): Theme => {
+  const t = document.documentElement.getAttribute("data-theme") as Theme;
+  return themes.includes(t) ? t : "dark";
+};
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(() => (typeof document === "undefined" ? "dark" : current()));
 
@@ -14,14 +17,16 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem("theme", theme);
     } catch {
-      /* storage blocked: the toggle still works for this visit */
+      /* storage blocked */
     }
   }, [theme]);
 
-  const next = theme === "dark" ? "light" : "dark";
+  const currentIndex = themes.indexOf(theme);
+  const nextTheme = themes[(currentIndex + 1) % themes.length];
+
   return (
-    <button type="button" className="icon-btn" onClick={() => setTheme(next)} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
-      {theme === "dark" ? <SunIcon width={16} height={16} /> : <MoonIcon width={16} height={16} />}
+    <button type="button" className="icon-btn font-mono text-xs uppercase" onClick={() => setTheme(nextTheme)} aria-label={`Switch to ${nextTheme} theme`} title={`Current: ${theme}. Switch to ${nextTheme}`}>
+      {theme}
     </button>
   );
 }

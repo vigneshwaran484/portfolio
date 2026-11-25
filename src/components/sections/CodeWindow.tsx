@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { profile } from "../../data/profile";
+import { motion } from "framer-motion";
 
 /* Tiny token helpers so the snippet reads like highlighted source. */
 const K = ({ children }: { children: ReactNode }) => <span className="syn-key">{children}</span>;
@@ -10,11 +11,13 @@ const U = ({ children }: { children: ReactNode }) => <span className="syn-punc">
 const C = ({ children }: { children: ReactNode }) => <span className="syn-comment">{children}</span>;
 
 const Line = ({ children, indent = 0 }: { children?: ReactNode; indent?: number }) => (
-  <span className="code-line">
+  <motion.span
+    variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
+    className="code-line block"
+  >
     {"  ".repeat(indent)}
     {children}
-    {"\n"}
-  </span>
+  </motion.span>
 );
 
 const StrList = ({ name, items }: { name: string; items: string[] }) => (
@@ -42,6 +45,7 @@ const StrList = ({ name, items }: { name: string; items: string[] }) => (
  */
 export default function CodeWindow() {
   const cgpa = profile.education[0].note.replace(/[^\d.]/g, "");
+  
   return (
     <figure className="card code-window w-full min-w-0" aria-label="Profile summary as code">
       <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-2.5">
@@ -55,7 +59,19 @@ export default function CodeWindow() {
       </div>
 
       <pre className="overflow-x-auto py-4 text-txt-0" aria-hidden="true">
-        <code>
+        <motion.code
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: {
+              transition: {
+                staggerChildren: 0.05,
+                delayChildren: 0.8,
+              },
+            },
+          }}
+          className="block"
+        >
           <Line>
             <C>// {profile.location}. Open to internships.</C>
           </Line>
@@ -84,9 +100,9 @@ export default function CodeWindow() {
           <Line>
             <U>{"}"}</U> <K>as const</K>
             <U>;</U>
-            <span className="caret" />
+            <span className="caret ml-1 animate-pulse" />
           </Line>
-        </code>
+        </motion.code>
       </pre>
 
       <ul className="sr-only">
@@ -102,7 +118,7 @@ export default function CodeWindow() {
 
       <figcaption className="flex items-center justify-between border-t border-line bg-surface-2 px-4 py-1.5 text-[0.66rem] text-txt-2" aria-hidden="true">
         <span className="inline-flex items-center gap-1.5 text-ok">
-          <span className="h-1.5 w-1.5 rounded-full bg-ok" /> main
+          <span className="h-1.5 w-1.5 rounded-full bg-ok animate-pulse" /> main
         </span>
         <span>UTF-8 · LF · Ln {14 + profile.openTo.length + profile.education.length + profile.focus.length + profile.currentlyBuilding.length}</span>
       </figcaption>

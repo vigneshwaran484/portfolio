@@ -17,14 +17,14 @@ export const featured: FeaturedProject[] = [
     problem:
       "Desktop voice assistants either ship every request to a cloud model or stop at fixed intents. I wanted an agent that reasons over a task with a local LLM and actually operates my Linux desktop.",
     approach:
-      "A ReAct loop over Llama 3.2 on Ollama picks from 26 system tools: apps, files, audio and brightness, system telemetry via psutil, screenshots, and Hyprland windows and workspaces via hyprctl. Memory has two tiers: a rolling 10-turn window and long-term semantic recall with FAISS over MiniLM embeddings, exposed to the model as remember, recall and forget tools. A Tkinter HUD mirrors a five-state machine (idle, listening, thinking, speaking, error).",
+      "An openWakeWord \"hey jarvis\" listener hands off to faster-whisper (base.en) for speech-to-text. A ReAct loop over Qwen3 4B-instruct on Ollama picks from 37 tools: apps, files, audio and brightness, system telemetry, screenshots and screen OCR, a khal calendar, and Hyprland windows and workspaces over its IPC socket. Replies are spoken by Piper, streamed sentence by sentence. Memory has two tiers: a rolling turn window and long-term recall with FAISS over MiniLM embeddings. A Tkinter HUD mirrors the agent state.",
     decisions: [
       "Tools are called through a small text protocol (TOOL: name|args) that the loop parses. An unknown tool name goes back to the model with the list of valid tools so it can retry, instead of crashing the loop.",
-      "Embeddings are L2-normalised so FAISS inner-product search is cosine similarity, and the heavy dependencies (faiss, sentence-transformers) load lazily so startup stays fast.",
-      "Wake word and speech-to-text currently use Google STT with ambient-noise calibration. Moving to an offline engine (openWakeWord or Porcupine) is a one-file change behind the same blocking contract, and it is the next item on the list.",
+      "The model was chosen with a tool-calling benchmark script (bench_tools.py) rather than by feel: Qwen3 4B-instruct scored 27/28 against Llama 3.2's 26/28. The thinking variant was dropped because it was too slow for voice.",
+      "A circuit breaker fails fast when Ollama is down, and adding a calendar event is read back for confirmation before anything is written.",
     ],
-    stack: ["Python", "Ollama", "Llama 3.2", "FAISS", "sentence-transformers", "psutil", "edge-tts", "Tkinter", "Hyprland"],
-    role: "Solo project and a personal system, not a product. The LLM and memory run on-device; speech recognition and text-to-speech currently use online services. An earlier Windows build lives in a separate repo.",
+    stack: ["Python", "Ollama", "Qwen3", "faster-whisper", "Piper", "openWakeWord", "FAISS", "sentence-transformers", "Tkinter", "Hyprland"],
+    role: "Solo project and a personal system, not a product. Wake word, speech, LLM and memory run on-device; weather, web search and mail still need the internet. Google STT and edge-tts remain only as fallbacks. An earlier Windows build lives in a separate repo.",
     repo: `${GH}/Jarvis-Linux`,
   },
   {
@@ -108,8 +108,8 @@ export const more: MiniProject[] = [
   },
   {
     name: "Police Akka",
-    tagline: "Citizen SOS app and police dashboard with Firebase real-time streams, live GPS and Groq-hosted legal guidance. Built during the ATRIBS internship.",
-    stack: ["Flutter", "Firebase", "GPS", "Groq"],
+    tagline: "Citizen SOS and incident-reporting app plus a police web dashboard. Supabase Realtime pushes new alerts to officers live, evidence goes to Supabase Storage, and a Groq LLM answers police-service questions. Built during the ATRIBS internship.",
+    stack: ["Flutter", "Supabase", "Firebase Auth", "Groq"],
     repo: `${GH}/police-akka-copy`,
   },
   {

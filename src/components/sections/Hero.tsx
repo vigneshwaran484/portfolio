@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { profile } from "../../data/profile";
 import { featured, more } from "../../data/projects";
 import { experience } from "../../data/experience";
@@ -5,9 +7,6 @@ import { wins } from "../../data/achievements";
 import Button from "../ui/Button";
 import CodeWindow from "./CodeWindow";
 import { GitHubIcon, LinkedInIcon, MailIcon, FileIcon } from "../ui/Icons";
-
-/** CSS-driven staggered entrance (transform only). See .hero-in in theme.css. */
-const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 const metrics = [
   { v: profile.education[0].note.replace(/[^\d.]/g, ""), l: "CGPA" },
@@ -17,6 +16,19 @@ const metrics = [
 ];
 
 export default function Hero() {
+  const [text, setText] = useState("");
+  const fullText = "whoami";
+
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      setText(fullText.slice(0, i + 1));
+      i++;
+      if (i === fullText.length) clearInterval(interval);
+    }, 150);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section id="top" className="relative overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-36" aria-labelledby="hero-title">
       <div className="bg-grid" aria-hidden="true" />
@@ -24,26 +36,60 @@ export default function Hero() {
 
       <div className="mx-auto grid max-w-site items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="min-w-0">
-          <p className="hero-in pill pill--pulse mb-6 text-ok" style={d(0)}>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0 }}
+            className="pill pill--pulse mb-6 text-ok"
+          >
             <span className="pill__dot" aria-hidden="true" />
             Open to internships
-          </p>
+          </motion.p>
 
-          <p className="hero-in mb-2 font-mono text-sm text-txt-2" style={d(40)}>
-            <span className="text-accent">$</span> whoami
-          </p>
-          <h1 id="hero-title" className="hero-in text-4xl font-bold tracking-tight text-txt-0 sm:text-5xl md:text-6xl" style={d(80)}>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mb-2 font-mono text-sm text-txt-2"
+          >
+            <span className="text-accent">$</span> {text}
+            <span className="animate-pulse">_</span>
+          </motion.p>
+          
+          <motion.h1
+            id="hero-title"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-4xl font-bold tracking-tight text-txt-0 sm:text-5xl md:text-6xl"
+          >
             {profile.name}
-          </h1>
-          <p className="hero-in mt-3 text-xl font-medium text-txt-1 sm:text-2xl" style={d(120)}>
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-3 text-xl font-medium text-txt-1 sm:text-2xl"
+          >
             {profile.tagline}
-          </p>
+          </motion.p>
 
-          <p className="hero-in mt-6 max-w-xl text-[15.5px] leading-relaxed text-txt-1" style={d(180)}>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-txt-1"
+          >
             {profile.summary}
-          </p>
+          </motion.p>
 
-          <div className="hero-in mt-8 flex flex-wrap gap-2.5" style={d(240)}>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-8 flex flex-wrap gap-2.5"
+          >
             <Button href={profile.resume} variant="primary" download ariaLabel="Download resume PDF">
               <FileIcon width={15} height={15} /> Resume
             </Button>
@@ -56,21 +102,31 @@ export default function Hero() {
             <Button href={`mailto:${profile.email}`} variant="ghost" ariaLabel="Send email">
               <MailIcon width={15} height={15} /> Email
             </Button>
-          </div>
+          </motion.div>
 
-          <dl className="hero-in mt-10 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4" style={d(300)}>
+          <motion.dl
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="mt-10 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4"
+          >
             {metrics.map((m) => (
               <div key={m.l} className="flex flex-col">
                 <dt className="mt-0.5 text-[0.78rem] text-txt-2">{m.l}</dt>
                 <dd className="order-first font-mono text-2xl font-medium tabular-nums text-txt-0">{m.v}</dd>
               </div>
             ))}
-          </dl>
+          </motion.dl>
         </div>
 
-        <div className="hero-in min-w-0" style={d(160)}>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          className="min-w-0"
+        >
           <CodeWindow />
-        </div>
+        </motion.div>
       </div>
     </section>
   );
