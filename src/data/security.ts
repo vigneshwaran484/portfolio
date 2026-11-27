@@ -1,6 +1,6 @@
 /**
  * Security, open source and practice stats. Numbers are snapshots:
- * update them when they change (last checked 2026-10-05).
+ * update them when they change (last checked 2026-11-27).
  * PR states come from GitHub, not the OSCG dashboard (which counts
  * quality-passed PRs as merged before maintainers actually merge them).
  */
@@ -59,14 +59,18 @@ export const contributions: Contribution[] = [
   {
     repo: "AnthropicBots/hiero-bot-py",
     title: "Rotate mentor assignment by audit-log counts instead of login hash",
-    state: "open",
+    state: "merged",
     url: "https://github.com/AnthropicBots/hiero-bot-py/pull/151",
+    summary:
+      "Mentor \"round-robin\" hashed the login, so the same contributor always got the same mentor. It now counts past assignments in the audit log and picks the least-assigned mentor, under a per-repo lock so two contributors onboarded at once don't land on the same person.",
   },
   {
     repo: "AnthropicBots/hiero-bot-py",
     title: "Revoke access for accounts missing from GitHub installations on sync",
-    state: "open",
+    state: "merged",
     url: "https://github.com/AnthropicBots/hiero-bot-py/pull/152",
+    summary:
+      "Users removed from a GitHub App installation kept dashboard access, because sync only ever granted. Sync now pages through every installation and revokes the missing ones, but only when the list is complete: a failed page or the page cap leaves existing access alone.",
   },
 ];
 
@@ -112,8 +116,8 @@ export interface PracticeStat {
 }
 
 export const practice: PracticeStat[] = [
-  { value: "240", label: "LeetCode solved", detail: "144 easy · 80 medium · 16 hard", url: "https://leetcode.com/u/Vignesh484/" },
-  { value: "1,614", label: "LeetCode contest rating", detail: "top 22.6%", url: "https://leetcode.com/u/Vignesh484/" },
+  { value: "312", label: "LeetCode solved", detail: "158 easy · 123 medium · 31 hard", url: "https://leetcode.com/u/Vignesh484/" },
+  { value: "1,730", label: "LeetCode contest rating", detail: "top 12.1%", url: "https://leetcode.com/u/Vignesh484/" },
   {
     value: "2,169",
     label: "SkillRack programs",

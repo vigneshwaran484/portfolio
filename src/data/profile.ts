@@ -38,7 +38,7 @@ export const profile = {
   /** Update this line whenever focus changes. */
   currentlyBuilding: [
     "NeuroMotion AI: research paper + patent",
-    "Jarvis-Linux: offline wake word",
+    "Jarvis-Linux: on-device voice desktop agent",
     "LLD / HLD practice",
   ],
 };
