@@ -1,6 +1,6 @@
 /**
  * Security, open source and practice stats. Numbers are snapshots:
- * update them when they change (last checked 2026-11-27).
+ * update them when they change (last checked 2026-12-03).
  * PR states come from GitHub, not the OSCG dashboard (which counts
  * quality-passed PRs as merged before maintainers actually merge them).
  */
@@ -93,6 +93,20 @@ export interface CtfEntry {
 }
 
 export const ctf: CtfEntry[] = [
+  {
+    event: "Pointer Overflow CTF 2026",
+    result: "Solo — 48/69 solved, bracket rank #112",
+    detail:
+      "UWSP Cybersecurity Division. Solved challenges across crypto, reverse, web, forensics, stego and exploit in the solo bracket; write-up credit linked on the POCTF profile (serial POCTF-2026-02323).",
+    url: "https://pointeroverflowctf.com/verify/POCTF-2026-02323",
+  },
+  {
+    event: "L3m0n CTF 2026 Qualifiers",
+    result: "Team CYBORG_404 — 245th of 546",
+    detail:
+      "Amrita Vishwa Vidyapeetham / TIFAC-CORE in Cybersecurity. Online qualifiers; contributed 580 of the team's 1,397 points as SH4D0WKH4N.",
+    url: "https://verify.l3m0nctf.xyz/L3M0N26-PAR-TVKBF/certificate.pdf",
+  },
   {
     event: "Flag Hunt 2026",
     result: "Full clear, team CYBORK",
