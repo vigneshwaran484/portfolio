@@ -11,6 +11,7 @@ export const wins: Achievement[] = [
 
 export const roles: Achievement[] = [
   { title: "Technical Lead", detail: "College technical symposium, 200+ attendees" },
+  { title: "Campus Ambassador — Google Gemini", detail: "Campus program for Google India, Semester 2", year: "2026" },
   { title: "Contributor", detail: "Social Winter of Code (SWoC) Season 7", year: "2026" },
 ];
 
