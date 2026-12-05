@@ -8,8 +8,6 @@ export const profile = {
     "CSE undergraduate at St. Joseph's College of Engineering, Chennai, dual-enrolled in the IIT Madras BS in Data Science. I build AI agents and secure backends: tool-calling agent loops over local LLMs, auth and RBAC layers for multi-tenant SaaS, and CI security pipelines. Off the clock I play CTFs on BlackArch and contribute to open source.",
   location: "Chennai, India",
   email: "cvickey484@gmail.com",
-  phone: "+91 7845864838",
-  phoneHref: "tel:+917845864838",
   github: "https://github.com/vigneshwaran484",
   linkedin: "https://www.linkedin.com/in/vigneshwaran-c484/",
   leetcode: "https://leetcode.com/u/Vignesh484/",

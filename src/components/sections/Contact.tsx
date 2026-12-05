@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { profile } from "../../data/profile";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
-import { GitHubIcon, LinkedInIcon, MailIcon, FileIcon, PhoneIcon, ArrowRightIcon, CodeIcon } from "../ui/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, FileIcon, ArrowRightIcon, CodeIcon } from "../ui/Icons";
 
 export default function Contact() {
   return (
@@ -31,7 +31,6 @@ export default function Contact() {
           </div>
           <ul className="divide-y divide-line rounded-xl border border-line bg-surface-2">
             <Item icon={<MailIcon />} label="Email" href={`mailto:${profile.email}`} text={profile.email} />
-            <Item icon={<PhoneIcon />} label="Phone" href={profile.phoneHref} text={profile.phone} />
             <Item icon={<GitHubIcon />} label="GitHub" href={profile.github} text={`github.com/${profile.handle}`} />
             <Item icon={<LinkedInIcon />} label="LinkedIn" href={profile.linkedin} text="in/vigneshwaran-c484" />
             <Item icon={<CodeIcon />} label="LeetCode" href={profile.leetcode} text="leetcode.com/u/Vignesh484" />
