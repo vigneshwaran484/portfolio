@@ -5,6 +5,7 @@ export const wins: Achievement[] = [
   { title: "Finalist", detail: "StartUp TN Tourism Hackathon" },
   { title: "3rd place", detail: "Spark Sync, St. Joseph's College of Engineering" },
   { title: "4th place", detail: "Codeathon, Chennai Institute of Technology" },
+  { title: "Waitlisted", detail: "ICPC 2026 Asia Chennai Regional Preliminary (online) — team Glitcherz, 3 problems solved", year: "2026" },
   { title: "Participant", detail: "Prompt-a-thon, VIT × Google Gemini" },
   { title: "Participant", detail: "Srinivasa Ramanujan Mathematics Competition" },
 ];

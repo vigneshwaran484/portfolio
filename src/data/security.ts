@@ -1,6 +1,6 @@
 /**
  * Security, open source and practice stats. Numbers are snapshots:
- * update them when they change (last checked 2026-12-03).
+ * update them when they change (last checked 2026-12-07).
  * PR states come from GitHub, not the OSCG dashboard (which counts
  * quality-passed PRs as merged before maintainers actually merge them).
  */
@@ -93,6 +93,13 @@ export interface CtfEntry {
 }
 
 export const ctf: CtfEntry[] = [
+  {
+    event: "TUCTF 2026",
+    result: "Team Hackerzz — 38th overall, 24th in the University bracket",
+    detail:
+      "Contributed 905 of the team's 1,175 points as $H4D0WKH4N — the top scorer on the team. Certificate of completion issued by TUCTF.",
+    url: "https://github.com/vigneshwaran484/Cyber-Security",
+  },
   {
     event: "Pointer Overflow CTF 2026",
     result: "Solo — 48/69 solved, bracket rank #112",
