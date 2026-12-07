@@ -1,7 +1,7 @@
 /**
  * Security, open source and practice stats. Numbers are snapshots:
  * update them when they change (last checked 2026-12-07).
- * PR states come from GitHub, not the OSCG dashboard (which counts
+ * PR states come from GitHub, not the OSCI dashboard (which counts
  * quality-passed PRs as merged before maintainers actually merge them).
  */
 
@@ -21,7 +21,7 @@ export interface CountedContribution {
   url: string;
 }
 
-export const contributionsProgram = "Open Source Connect India (OSCG 2026)";
+export const contributionsProgram = "Open Source Connect India (OSCI 2026)";
 
 export const contributions: Contribution[] = [
   {
