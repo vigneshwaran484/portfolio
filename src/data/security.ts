@@ -137,10 +137,10 @@ export interface PracticeStat {
 }
 
 export const practice: PracticeStat[] = [
-  { value: "312", label: "LeetCode solved", detail: "158 easy · 123 medium · 31 hard", url: "https://leetcode.com/u/Vignesh484/" },
-  { value: "1,730", label: "LeetCode contest rating", detail: "top 12.1%", url: "https://leetcode.com/u/Vignesh484/" },
+  { value: "346", label: "LeetCode solved", detail: "162 easy · 145 medium · 39 hard", url: "https://leetcode.com/u/Vignesh484/" },
+  { value: "1,828", label: "LeetCode contest rating", detail: "top 7.4%", url: "https://leetcode.com/u/Vignesh484/" },
   {
-    value: "2,169",
+    value: "2,172",
     label: "SkillRack programs",
     detail: "Python, C, Java, C++, SQL",
     url: "https://www.skillrack.com/faces/resume.xhtml?id=506125&key=894e27d0773b7abdf6759f1cf5588fc459c733bb",
