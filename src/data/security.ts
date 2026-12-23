@@ -28,6 +28,15 @@ export const contributionsProgram = "Open Source Connect India (OSCI 2026)";
 export const contributions: Contribution[] = [
   {
     repo: "ersinkoc/phonebox",
+    title: "Linux: two-finger scroll through the virtual touchpad",
+    state: "merged",
+    url: "https://github.com/ersinkoc/phonebox/pull/2315",
+    independent: true,
+    summary:
+      "Found that browser back/forward swipes failed from the phone, proposed the fix in an issue, then built it: two-finger scroll is played as two moving fingers on the virtual touchpad, so apps get real touchpad scrolling with their own coasting and back/forward swipes. Agent (C#), phone panel (JS) and Android app (Kotlin) changes; fingers held long enough that no scroll becomes a tap; three CodeRabbit review rounds addressed; tested in Zen on Hyprland with a libinput trace.",
+  },
+  {
+    repo: "ersinkoc/phonebox",
     title: "Linux: Trackpad gestures through a virtual touchpad",
     state: "merged",
     url: "https://github.com/ersinkoc/phonebox/pull/2294",
