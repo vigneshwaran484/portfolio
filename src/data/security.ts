@@ -28,6 +28,24 @@ export const contributionsProgram = "Open Source Connect India (OSCI 2026)";
 export const contributions: Contribution[] = [
   {
     repo: "ersinkoc/phonebox",
+    title: "Linux: Trackpad gestures through a virtual touchpad",
+    state: "merged",
+    url: "https://github.com/ersinkoc/phonebox/pull/2294",
+    independent: true,
+    summary:
+      "Proposed in an issue, then built: the phone Trackpad's 3/4-finger swipes, spread and pinch are replayed on a virtual multi-touch touchpad created through /dev/uinput (C# P/Invoke), so libinput recognises them and the desktop runs the user's own gesture bindings. Pure, device-free tests of the event sequence; tested on Hyprland with a libinput trace; review races (device lifecycle, failed lifts) fixed before merge.",
+  },
+  {
+    repo: "ersinkoc/phonebox",
+    title: "Docs: the Trackpad works on Wayland with ydotool 1.x",
+    state: "merged",
+    url: "https://github.com/ersinkoc/phonebox/pull/2284",
+    independent: true,
+    summary:
+      "The guide said Wayland blocks the Trackpad's synthetic mouse input; tested on Hyprland that it works through ydotool 1.x and its ydotoold service, and corrected the line.",
+  },
+  {
+    repo: "ersinkoc/phonebox",
     title: "Linux: turn the screens off on Hyprland",
     state: "merged",
     url: "https://github.com/ersinkoc/phonebox/pull/2258",
