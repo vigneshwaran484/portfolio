@@ -1,6 +1,6 @@
 /**
  * Security, open source and practice stats. Numbers are snapshots:
- * update them when they change (last checked 2026-12-07).
+ * update them when they change (last checked 2026-12-23).
  * PR states come from GitHub, not the OSCI dashboard (which counts
  * quality-passed PRs as merged before maintainers actually merge them).
  */
@@ -12,6 +12,8 @@ export interface Contribution {
   url: string;
   /** Merged PRs get a full summary; open ones render as a compact line. */
   summary?: string;
+  /** True for PRs made outside the OSCI program, so the heading's count stays accurate. */
+  independent?: boolean;
 }
 
 /** Repos where only the merged-PR count is shown, with no per-PR claims. */
@@ -24,6 +26,15 @@ export interface CountedContribution {
 export const contributionsProgram = "Open Source Connect India (OSCI 2026)";
 
 export const contributions: Contribution[] = [
+  {
+    repo: "ersinkoc/phonebox",
+    title: "Linux: turn the screens off on Hyprland",
+    state: "merged",
+    url: "https://github.com/ersinkoc/phonebox/pull/2258",
+    independent: true,
+    summary:
+      "PhoneBox's built-in Screen Off key failed on Hyprland. It now tries hyprctl dispatch dpms off, then the Lua-config form Hyprland 0.57 needs, which refuses the old one with a nonzero exit. Unit tests cover both and their order; shipped in v0.13.0.",
+  },
   {
     repo: "AnthropicBots/hiero-bot-py",
     title: "Bound progression API calls and fix bot/maintainer messages",
@@ -84,6 +95,9 @@ export const counted: CountedContribution[] = [
 
 /** Upstream merged PRs in total (excludes PRs into my own forks). */
 export const mergedTotal = contributions.filter((c) => c.state === "merged").length + counted.reduce((n, c) => n + c.merged, 0);
+
+/** Of those, the ones made outside the OSCI program. */
+export const mergedIndependent = contributions.filter((c) => c.state === "merged" && c.independent).length;
 
 export interface CtfEntry {
   event: string;

@@ -1,4 +1,4 @@
-import { contributions, contributionsProgram, counted, ctf, mergedTotal, practice } from "../../data/security";
+import { contributions, contributionsProgram, counted, ctf, mergedIndependent, mergedTotal, practice } from "../../data/security";
 import Card from "../ui/Card";
 import SectionHeader from "../ui/SectionHeader";
 import { ArrowRightIcon, GitHubIcon } from "../ui/Icons";
@@ -25,7 +25,7 @@ export default function Security() {
         <Card index={0} className="p-6 sm:p-7">
           <Heading>Open-source contributions</Heading>
           <p className="-mt-2 mb-5 font-mono text-[0.76rem] text-txt-2">
-            {mergedTotal} merged PRs via {contributionsProgram}
+            {mergedTotal} merged PRs: {mergedTotal - mergedIndependent} via {contributionsProgram}, {mergedIndependent} independent
           </p>
           <ul className="space-y-5">
             {merged.map((c) => (
